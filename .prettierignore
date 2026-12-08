@@ -1,0 +1,10 @@
+node_modules/
+frontend/node_modules/
+frontend/.next/
+data/
+work/
+docs/archive/
+frontend/package-lock.json
+package-lock.json
+playwright-report/
+test-results/
