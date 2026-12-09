@@ -8,6 +8,10 @@ A working local application for Great Britain electricity research: real public 
 
 More screenshots: [forecast laboratory](docs/screenshots/forecast-laboratory.png) · [mobile workspace](docs/screenshots/mobile.png).
 
+## Recorded evidence
+
+The 25 November evaluation selected weather Ridge with 1,521.67 MW RMSE versus 2,174.49 MW for the weekly baseline over 336 held-out half-hours. It is one dated research window. The recorded validation includes 29 backend tests and five browser scenarios. Source availability and forecast-delay assumptions are documented below. See [the maintenance log](docs/ENGINEERING_LOG.md) for the subsequent dependency fixes.
+
 ## Run locally
 
 Requirements: Node.js 22+ and Python 3.12+. Docker, Redis, Celery, TimescaleDB, cloud accounts and system-wide PostgreSQL are not required. The project can launch a persistent native PostgreSQL cluster bound to `127.0.0.1:5433`.
@@ -28,25 +32,25 @@ If Python is not on PATH, set `ETIP_PYTHON` to its executable before `npm run se
 
 ## What you can use
 
-| View | Working functionality |
-|---|---|
-| Overview | Current published KPIs, demand and forecast curves, generation snapshot, weather outlook and anomaly watch |
-| Market explorer | Range controls, national/transmission demand separation, imbalance prices/volumes, chart brush/zoom, source ledger and CSV export |
-| Forecast laboratory | Direct 24h predictions, calibrated bands, historical test curves, baseline/model comparison, experiment history and limitations |
-| Research & signals | Exact-timestamp demand/price scatter, Pearson correlation, weekday/hour heatmap and trailing median/MAD anomaly investigation |
-| Intelligence briefs | Deterministic verified reports; optional LLM synthesis with evidence references, numeric-claim checks and execution trace |
-| Data & operations | Durable jobs, retries, source events, coverage, revisions, freshness, and the engineering problem/fix register |
-| Sources & settings | Provider documentation, source scope, credential availability and persisted automation settings |
+| View                | Working functionality                                                                                                             |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Overview            | Current published KPIs, demand and forecast curves, generation snapshot, weather outlook and anomaly watch                        |
+| Market explorer     | Range controls, national/transmission demand separation, imbalance prices/volumes, chart brush/zoom, source ledger and CSV export |
+| Forecast laboratory | Direct 24h predictions, calibrated bands, historical test curves, baseline/model comparison, experiment history and limitations   |
+| Research & signals  | Exact-timestamp demand/price scatter, Pearson correlation, weekday/hour heatmap and trailing median/MAD anomaly investigation     |
+| Intelligence briefs | Deterministic verified reports; optional LLM synthesis with evidence references, numeric-claim checks and execution trace         |
+| Data & operations   | Durable jobs, retries, source events, coverage, revisions, freshness, and the engineering problem/fix register                    |
+| Sources & settings  | Provider documentation, source scope, credential availability and persisted automation settings                                   |
 
 Keyboard shortcut: **Ctrl+K** opens workspace navigation. The interface includes light/dark themes and a responsive mobile navigation drawer.
 
 ## Where the data comes from
 
-| Provider | Connected use | Access and caveats |
-|---|---|---|
-| [Elexon Insights](https://developer.data.elexon.co.uk/) | INDO national demand, ITSDO transmission demand, actual generation by type, system sell price and net imbalance volume | Public API, no key. These are published system fundamentals and imbalance settlement prices; they are not executable exchange quotes. Each endpoint has its own date parameter contract. |
-| [Open-Meteo](https://open-meteo.com/en/docs) | Operational forecasts for London, Birmingham, Manchester, Glasgow, Bristol and Newcastle | Noncommercial free API within provider limits. Six-city sampling is not a national spatial average. [Commercial access](https://open-meteo.com/en/pricing) requires the appropriate subscription. |
-| [Open-Meteo Single Runs](https://open-meteo.com/en/docs/single-runs-api) | Archived ECMWF forecast runs for weather feature evaluation | Initialization is not availability. Historical runs use an explicitly recorded initialization + 8h availability assumption; live responses use actual retrieval time. |
+| Provider                                                                 | Connected use                                                                                                          | Access and caveats                                                                                                                                                                                |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Elexon Insights](https://developer.data.elexon.co.uk/)                  | INDO national demand, ITSDO transmission demand, actual generation by type, system sell price and net imbalance volume | Public API, no key. These are published system fundamentals and imbalance settlement prices; they are not executable exchange quotes. Each endpoint has its own date parameter contract.          |
+| [Open-Meteo](https://open-meteo.com/en/docs)                             | Operational forecasts for London, Birmingham, Manchester, Glasgow, Bristol and Newcastle                               | Noncommercial free API within provider limits. Six-city sampling is not a national spatial average. [Commercial access](https://open-meteo.com/en/pricing) requires the appropriate subscription. |
+| [Open-Meteo Single Runs](https://open-meteo.com/en/docs/single-runs-api) | Archived ECMWF forecast runs for weather feature evaluation                                                            | Initialization is not availability. Historical runs use an explicitly recorded initialization + 8h availability assumption; live responses use actual retrieval time.                             |
 
 Contains BMRS data © Elexon Limited, copyright and database right. Weather data is supplied by Open-Meteo and underlying model providers under CC BY 4.0. Preserve source attribution and review provider terms before commercial redistribution.
 
