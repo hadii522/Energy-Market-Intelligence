@@ -64,6 +64,14 @@ def schedule():
             enqueue("sync", {"days": catchup_days})
         has_data = session.scalar(select(Observation.id).where(Observation.metric == "demand").limit(1))
         if has_data:
+            last_public_forecasts = session.scalar(
+                select(Job).where(Job.kind == "market_forecasts").order_by(Job.created_at.desc()).limit(1)
+            )
+            if not last_public_forecasts or (
+                last_public_forecasts.status not in ("queued", "running")
+                and utc(last_public_forecasts.created_at) < now() - timedelta(hours=6)
+            ):
+                enqueue("market_forecasts", {"days": 3})
             archive_job = session.scalar(
                 select(Job).where(Job.kind == "weather_history").order_by(Job.created_at.desc()).limit(1)
             )

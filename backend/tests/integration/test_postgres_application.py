@@ -79,6 +79,99 @@ def test_duplicate_imports_and_asof_revisions(isolated_database):
     assert latest_rows("demand", as_of=first_publication, recorded_as_of=True) == []
 
 
+def test_investigation_and_empty_performance_use_real_database(isolated_database, monkeypatch):
+    from app import main
+
+    monkeypatch.setattr(main, "engine", isolated_database)
+    target = datetime(2026, 11, 1, tzinfo=UTC)
+    store_observations([point(30000, target + timedelta(minutes=30), target + timedelta(days=1))])
+    with TestClient(main.app) as client:
+        r = client.get(
+            "/api/v1/investigate", params={"target": target.isoformat(), "origin": target.isoformat()}
+        )
+        assert r.status_code == 200
+        assert not r.json()["vintages"][0]["eligible"] and not r.json()["selected"]
+        assert (
+            client.get(
+                "/api/v1/investigate",
+                params={"target": target.isoformat(), "origin": (target + timedelta(hours=1)).isoformat()},
+            ).status_code
+            == 422
+        )
+        performance = client.get("/api/v1/performance").json()
+        assert (
+            performance["scored_targets"] == 0
+            and performance["metrics"]["rmse"] is None
+            and performance["stale"]
+        )
+        assert client.get("/api/v1/studies/export").status_code == 404
+
+
+def test_live_scoring_counts_target_once_and_excludes_negative_lead(isolated_database):
+    from app.studies import live_performance
+
+    target = db.now() - timedelta(hours=1)
+    with db.session_scope() as session:
+        for i, hours in enumerate([3, 2, -1]):
+            run_id = str(uuid.uuid4())
+            session.add(
+                db.ModelRun(
+                    id=run_id,
+                    cutoff=target - timedelta(hours=hours),
+                    model="Ridge regression",
+                    status="complete",
+                    metadata_json={},
+                )
+            )
+            session.add(
+                db.ForecastPoint(
+                    id=str(i),
+                    run_id=run_id,
+                    time=target,
+                    value=100 + i,
+                    lower=90,
+                    upper=120,
+                    baseline=95,
+                    actual=110,
+                )
+            )
+    result = live_performance()
+    assert result["scored_targets"] == result["issued_targets"] == 1
+    assert result["metrics"]["rmse"] == 10
+
+
+def test_live_performance_does_not_divide_missing_recent_errors(isolated_database):
+    from app.studies import live_performance
+
+    target = db.now() - timedelta(days=10)
+    with db.session_scope() as session:
+        run_id = str(uuid.uuid4())
+        session.add(
+            db.ModelRun(
+                id=run_id,
+                cutoff=target - timedelta(hours=1),
+                model="Ridge regression",
+                status="complete",
+                metadata_json={},
+            )
+        )
+        session.add(
+            db.ForecastPoint(
+                id="older-target",
+                run_id=run_id,
+                time=target,
+                value=100,
+                lower=90,
+                upper=120,
+                baseline=95,
+                actual=110,
+            )
+        )
+    result = live_performance()
+    assert result["recent"]["n"] == 0 and result["previous"]["n"] == 1
+    assert result["error_ratio"] is None and result["warning"] is None
+
+
 def test_write_auth_origin_and_job_deduplication(isolated_database, monkeypatch):
     from app import main
 

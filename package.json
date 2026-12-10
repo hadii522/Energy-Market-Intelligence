@@ -9,7 +9,8 @@
     "stop": "node scripts/stop.mjs",
     "setup": "node scripts/setup.mjs",
     "check": "node scripts/check.mjs",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "research": "node scripts/research.mjs"
   },
   "dependencies": {
     "embedded-postgres": "17.12.0-beta.19",

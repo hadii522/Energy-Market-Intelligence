@@ -1,0 +1,761 @@
+{
+  "id": "4557c855-0307-4e3f-9c45-dbc08b4612e3",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "sklearn": "1.9.1"
+  },
+  "random_seed": 42,
+  "created_at": "2026-12-09T01:16:26.561742Z",
+  "requested_days": 28,
+  "evaluated_days": 28,
+  "start": "2026-11-11T00:00:00+00:00",
+  "end": "2026-12-09T00:00:00+00:00",
+  "data_latest": "2026-12-09T00:30:00+00:00",
+  "stale": false,
+  "windows": [
+    {
+      "start": "2026-11-11T00:00:00+00:00",
+      "end": "2026-11-18T00:00:00+00:00",
+      "winner": "Weather ridge regression",
+      "validation": {
+        "Seasonal naive": {
+          "n": 336,
+          "mae": 2699.8630952380954,
+          "rmse": 3133.322085529457,
+          "wape": 8.64420837257665,
+          "bias": -2690.214285714286,
+          "coverage": 91.36904761904762
+        },
+        "Ridge regression": {
+          "n": 336,
+          "mae": 1417.7825483140077,
+          "rmse": 1774.8059354005095,
+          "wape": 4.53934416017054,
+          "bias": -1241.3371657940872,
+          "coverage": 89.58333333333334
+        },
+        "Gradient boosting": {
+          "n": 336,
+          "mae": 2364.3068743540143,
+          "rmse": 2952.7055241688,
+          "wape": 7.5698509730654155,
+          "bias": -2139.107584337013,
+          "coverage": 79.16666666666666
+        },
+        "Weather ridge regression": {
+          "n": 336,
+          "mae": 1142.1917186359422,
+          "rmse": 1420.9429632723268,
+          "wape": 3.656979213032954,
+          "bias": 23.315799271434656,
+          "coverage": 93.45238095238095
+        },
+        "Weather gradient boosting": {
+          "n": 336,
+          "mae": 1723.111462080947,
+          "rmse": 2252.1804204359846,
+          "wape": 5.516922155672994,
+          "bias": -1405.8403294209893,
+          "coverage": 82.73809523809523
+        }
+      },
+      "scores": {
+        "Seasonal naive": {
+          "n": 336,
+          "mae": 1604.8214285714287,
+          "rmse": 2056.807581805218,
+          "wape": 5.01416784639064,
+          "bias": -772.5357142857143,
+          "coverage": 96.72619047619048
+        },
+        "Ridge regression": {
+          "n": 336,
+          "mae": 1544.7452196262504,
+          "rmse": 1975.0489043982577,
+          "wape": 4.826463351757797,
+          "bias": 146.86561446061802,
+          "coverage": 82.44047619047619
+        },
+        "Gradient boosting": {
+          "n": 336,
+          "mae": 1983.1539643980384,
+          "rmse": 2441.1267930150084,
+          "wape": 6.1962450561110405,
+          "bias": -285.1457768756186,
+          "coverage": 80.05952380952381
+        },
+        "Weather ridge regression": {
+          "n": 336,
+          "mae": 1385.6950058390412,
+          "rmse": 1786.0747712853804,
+          "wape": 4.329520543209122,
+          "bias": -214.3372161933952,
+          "coverage": 88.39285714285714
+        },
+        "Weather gradient boosting": {
+          "n": 336,
+          "mae": 1740.651395045371,
+          "rmse": 2195.5088376639233,
+          "wape": 5.438560391470397,
+          "bias": -737.9554577726061,
+          "coverage": 81.84523809523809
+        }
+      },
+      "official": {
+        "matched": 336,
+        "eligible": 336,
+        "model": {
+          "n": 336,
+          "mae": 1385.6950058390412,
+          "rmse": 1786.0747712853804,
+          "wape": 4.329520543209122,
+          "bias": -214.3372161933952,
+          "coverage": null
+        },
+        "official": {
+          "n": 336,
+          "mae": 604.0863095238095,
+          "rmse": 812.248120298577,
+          "wape": 1.8874312716246566,
+          "bias": -106.06845238095238,
+          "coverage": null
+        },
+        "skill_percent": -119.89275526163499
+      },
+      "folds": [
+        {
+          "origin": "2026-11-11T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 4368,
+          "calibration_rows": 336,
+          "train_end": "2026-11-03T23:30:00+00:00",
+          "calibration_start": "2026-11-04T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-11-12T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 4416,
+          "calibration_rows": 336,
+          "train_end": "2026-11-04T23:30:00+00:00",
+          "calibration_start": "2026-11-05T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-11-13T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 4464,
+          "calibration_rows": 336,
+          "train_end": "2026-11-05T23:30:00+00:00",
+          "calibration_start": "2026-11-06T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-11-14T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 4512,
+          "calibration_rows": 336,
+          "train_end": "2026-11-06T23:30:00+00:00",
+          "calibration_start": "2026-11-07T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-11-15T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 4560,
+          "calibration_rows": 336,
+          "train_end": "2026-11-07T23:30:00+00:00",
+          "calibration_start": "2026-11-08T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-11-16T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 4608,
+          "calibration_rows": 336,
+          "train_end": "2026-11-08T23:30:00+00:00",
+          "calibration_start": "2026-11-09T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-11-17T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 4656,
+          "calibration_rows": 336,
+          "train_end": "2026-11-09T23:30:00+00:00",
+          "calibration_start": "2026-11-10T00:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "start": "2026-11-18T00:00:00+00:00",
+      "end": "2026-11-25T00:00:00+00:00",
+      "winner": "Weather ridge regression",
+      "validation": {
+        "Seasonal naive": {
+          "n": 336,
+          "mae": 1604.8214285714287,
+          "rmse": 2056.807581805218,
+          "wape": 5.01416784639064,
+          "bias": -772.5357142857143,
+          "coverage": 96.72619047619048
+        },
+        "Ridge regression": {
+          "n": 336,
+          "mae": 1544.7452196262504,
+          "rmse": 1975.0489043982577,
+          "wape": 4.826463351757797,
+          "bias": 146.86561446061802,
+          "coverage": 82.44047619047619
+        },
+        "Gradient boosting": {
+          "n": 336,
+          "mae": 1983.1539643980384,
+          "rmse": 2441.1267930150084,
+          "wape": 6.1962450561110405,
+          "bias": -285.1457768756186,
+          "coverage": 80.05952380952381
+        },
+        "Weather ridge regression": {
+          "n": 336,
+          "mae": 1385.6950058390412,
+          "rmse": 1786.0747712853804,
+          "wape": 4.329520543209122,
+          "bias": -214.3372161933952,
+          "coverage": 88.39285714285714
+        },
+        "Weather gradient boosting": {
+          "n": 336,
+          "mae": 1740.651395045371,
+          "rmse": 2195.5088376639233,
+          "wape": 5.438560391470397,
+          "bias": -737.9554577726061,
+          "coverage": 81.84523809523809
+        }
+      },
+      "scores": {
+        "Seasonal naive": {
+          "n": 336,
+          "mae": 1654.220238095238,
+          "rmse": 2174.4872206152527,
+          "wape": 4.9638094816228895,
+          "bias": -1319.8809523809523,
+          "coverage": 86.01190476190477
+        },
+        "Ridge regression": {
+          "n": 336,
+          "mae": 1202.5546237967271,
+          "rmse": 1594.1393901318781,
+          "wape": 3.608498981154392,
+          "bias": 65.3557633876623,
+          "coverage": 93.45238095238095
+        },
+        "Gradient boosting": {
+          "n": 336,
+          "mae": 1717.5360253092174,
+          "rmse": 2136.660987195379,
+          "wape": 5.153800812687159,
+          "bias": -398.8166770359284,
+          "coverage": 84.22619047619048
+        },
+        "Weather ridge regression": {
+          "n": 336,
+          "mae": 1147.0089670363927,
+          "rmse": 1521.6688612084529,
+          "wape": 3.4418234373904024,
+          "bias": -273.29567956000204,
+          "coverage": 92.85714285714286
+        },
+        "Weather gradient boosting": {
+          "n": 336,
+          "mae": 1594.827694232868,
+          "rmse": 1979.0489389607922,
+          "wape": 4.785590605095783,
+          "bias": -698.9270573818633,
+          "coverage": 83.92857142857143
+        }
+      },
+      "official": {
+        "matched": 336,
+        "eligible": 336,
+        "model": {
+          "n": 336,
+          "mae": 1147.0089670363927,
+          "rmse": 1521.6688612084529,
+          "wape": 3.4418234373904024,
+          "bias": -273.29567956000204,
+          "coverage": null
+        },
+        "official": {
+          "n": 336,
+          "mae": 607.8988095238095,
+          "rmse": 759.8265505395043,
+          "wape": 1.8241185817289143,
+          "bias": -359.5654761904762,
+          "coverage": null
+        },
+        "skill_percent": -100.26529214174116
+      },
+      "folds": [
+        {
+          "origin": "2026-11-18T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 4704,
+          "calibration_rows": 336,
+          "train_end": "2026-11-10T23:30:00+00:00",
+          "calibration_start": "2026-11-11T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-11-19T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 4752,
+          "calibration_rows": 336,
+          "train_end": "2026-11-11T23:30:00+00:00",
+          "calibration_start": "2026-11-12T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-11-20T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 4800,
+          "calibration_rows": 336,
+          "train_end": "2026-11-12T23:30:00+00:00",
+          "calibration_start": "2026-11-13T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-11-21T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 4848,
+          "calibration_rows": 336,
+          "train_end": "2026-11-13T23:30:00+00:00",
+          "calibration_start": "2026-11-14T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-11-22T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 4896,
+          "calibration_rows": 336,
+          "train_end": "2026-11-14T23:30:00+00:00",
+          "calibration_start": "2026-11-15T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-11-23T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 4944,
+          "calibration_rows": 336,
+          "train_end": "2026-11-15T23:30:00+00:00",
+          "calibration_start": "2026-11-16T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-11-24T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 4992,
+          "calibration_rows": 336,
+          "train_end": "2026-11-16T23:30:00+00:00",
+          "calibration_start": "2026-11-17T00:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "start": "2026-11-25T00:00:00+00:00",
+      "end": "2026-12-02T00:00:00+00:00",
+      "winner": "Ridge regression",
+      "validation": {
+        "Seasonal naive": {
+          "n": 336,
+          "mae": 1654.220238095238,
+          "rmse": 2174.4872206152527,
+          "wape": 4.9638094816228895,
+          "bias": -1319.8809523809523,
+          "coverage": 86.01190476190477
+        },
+        "Ridge regression": {
+          "n": 336,
+          "mae": 1202.5546237967271,
+          "rmse": 1594.1393901318781,
+          "wape": 3.608498981154392,
+          "bias": 65.3557633876623,
+          "coverage": 93.45238095238095
+        },
+        "Gradient boosting": {
+          "n": 336,
+          "mae": 1717.5360253092174,
+          "rmse": 2136.660987195379,
+          "wape": 5.153800812687159,
+          "bias": -398.8166770359284,
+          "coverage": 84.22619047619048
+        }
+      },
+      "scores": {
+        "Seasonal naive": {
+          "n": 336,
+          "mae": 2447.7321428571427,
+          "rmse": 2860.0891136632854,
+          "wape": 7.397088178678915,
+          "bias": 235.13690476190476,
+          "coverage": 78.27380952380952
+        },
+        "Ridge regression": {
+          "n": 336,
+          "mae": 2022.253532291335,
+          "rmse": 2719.355640768055,
+          "wape": 6.111284578933992,
+          "bias": 1362.195923673589,
+          "coverage": 80.95238095238095
+        },
+        "Gradient boosting": {
+          "n": 336,
+          "mae": 2280.5111507990846,
+          "rmse": 2748.264215033218,
+          "wape": 6.891743495769378,
+          "bias": 321.6697400604641,
+          "coverage": 80.05952380952381
+        }
+      },
+      "official": {
+        "matched": 336,
+        "eligible": 336,
+        "model": {
+          "n": 336,
+          "mae": 2022.253532291335,
+          "rmse": 2719.355640768055,
+          "wape": 6.111284578933992,
+          "bias": 1362.195923673589,
+          "coverage": null
+        },
+        "official": {
+          "n": 336,
+          "mae": 480.10714285714283,
+          "rmse": 601.5360001893565,
+          "wape": 1.4508919537178093,
+          "bias": -114.86904761904762,
+          "coverage": null
+        },
+        "skill_percent": -352.0686442560434
+      },
+      "folds": [
+        {
+          "origin": "2026-11-25T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 5040,
+          "calibration_rows": 336,
+          "train_end": "2026-11-17T23:30:00+00:00",
+          "calibration_start": "2026-11-18T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-11-26T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 5088,
+          "calibration_rows": 336,
+          "train_end": "2026-11-18T23:30:00+00:00",
+          "calibration_start": "2026-11-19T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-11-27T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 5136,
+          "calibration_rows": 336,
+          "train_end": "2026-11-19T23:30:00+00:00",
+          "calibration_start": "2026-11-20T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-11-28T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 5184,
+          "calibration_rows": 336,
+          "train_end": "2026-11-20T23:30:00+00:00",
+          "calibration_start": "2026-11-21T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-11-29T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 5232,
+          "calibration_rows": 336,
+          "train_end": "2026-11-21T23:30:00+00:00",
+          "calibration_start": "2026-11-22T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-11-30T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 5280,
+          "calibration_rows": 336,
+          "train_end": "2026-11-22T23:30:00+00:00",
+          "calibration_start": "2026-11-23T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-12-01T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 5328,
+          "calibration_rows": 336,
+          "train_end": "2026-11-23T23:30:00+00:00",
+          "calibration_start": "2026-11-24T00:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "start": "2026-12-02T00:00:00+00:00",
+      "end": "2026-12-09T00:00:00+00:00",
+      "winner": "Ridge regression",
+      "validation": {
+        "Seasonal naive": {
+          "n": 336,
+          "mae": 2447.7321428571427,
+          "rmse": 2860.0891136632854,
+          "wape": 7.397088178678915,
+          "bias": 235.13690476190476,
+          "coverage": 78.27380952380952
+        },
+        "Ridge regression": {
+          "n": 336,
+          "mae": 2022.253532291335,
+          "rmse": 2719.355640768055,
+          "wape": 6.111284578933992,
+          "bias": 1362.195923673589,
+          "coverage": 80.95238095238095
+        },
+        "Gradient boosting": {
+          "n": 336,
+          "mae": 2280.5111507990846,
+          "rmse": 2748.264215033218,
+          "wape": 6.891743495769378,
+          "bias": 321.6697400604641,
+          "coverage": 80.05952380952381
+        }
+      },
+      "scores": {
+        "Seasonal naive": {
+          "n": 336,
+          "mae": 2159.502976190476,
+          "rmse": 2524.862270524681,
+          "wape": 6.625876103870559,
+          "bias": 498.5208333333333,
+          "coverage": 96.13095238095238
+        },
+        "Ridge regression": {
+          "n": 336,
+          "mae": 1679.7281323488,
+          "rmse": 2078.275039894285,
+          "wape": 5.153811138877245,
+          "bias": 1368.7099174482407,
+          "coverage": 97.32142857142857
+        },
+        "Gradient boosting": {
+          "n": 336,
+          "mae": 1929.0777315837654,
+          "rmse": 2326.651439326661,
+          "wape": 5.918875864092484,
+          "bias": 622.3089950675925,
+          "coverage": 93.75
+        }
+      },
+      "official": {
+        "matched": 336,
+        "eligible": 336,
+        "model": {
+          "n": 336,
+          "mae": 1679.7281323488,
+          "rmse": 2078.275039894285,
+          "wape": 5.153811138877245,
+          "bias": 1368.7099174482407,
+          "coverage": null
+        },
+        "official": {
+          "n": 336,
+          "mae": 495.4077380952381,
+          "rmse": 633.541164990954,
+          "wape": 1.5200304559470414,
+          "bias": 118.5327380952381,
+          "coverage": null
+        },
+        "skill_percent": -228.04104211980592
+      },
+      "folds": [
+        {
+          "origin": "2026-12-02T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 5376,
+          "calibration_rows": 336,
+          "train_end": "2026-11-24T23:30:00+00:00",
+          "calibration_start": "2026-11-25T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-12-03T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 5424,
+          "calibration_rows": 336,
+          "train_end": "2026-11-25T23:30:00+00:00",
+          "calibration_start": "2026-11-26T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-12-04T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 5472,
+          "calibration_rows": 336,
+          "train_end": "2026-11-26T23:30:00+00:00",
+          "calibration_start": "2026-11-27T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-12-05T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 5520,
+          "calibration_rows": 336,
+          "train_end": "2026-11-27T23:30:00+00:00",
+          "calibration_start": "2026-11-28T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-12-06T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 5568,
+          "calibration_rows": 336,
+          "train_end": "2026-11-28T23:30:00+00:00",
+          "calibration_start": "2026-11-29T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-12-07T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 5616,
+          "calibration_rows": 336,
+          "train_end": "2026-11-29T23:30:00+00:00",
+          "calibration_start": "2026-11-30T00:00:00+00:00"
+        },
+        {
+          "origin": "2026-12-08T00:00:00+00:00",
+          "test_rows": 48,
+          "training_rows": 5664,
+          "calibration_rows": 336,
+          "train_end": "2026-11-30T23:30:00+00:00",
+          "calibration_start": "2026-12-01T00:00:00+00:00"
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "aggregate": {
+    "n": 1344,
+    "mae": 1558.6714093788921,
+    "rmse": 2074.82899621982,
+    "wape": 4.758800682973377,
+    "bias": 560.8182363421081,
+    "coverage": 89.88095238095238
+  },
+  "baseline": {
+    "n": 1344,
+    "mae": 1966.5691964285713,
+    "rmse": 2424.55621322773,
+    "wape": 6.00415891301164,
+    "bias": -339.68973214285717,
+    "coverage": 89.28571428571429
+  },
+  "official": {
+    "matched": 1344,
+    "eligible": 1344,
+    "model": {
+      "n": 1344,
+      "mae": 1558.6714093788921,
+      "rmse": 2074.82899621982,
+      "wape": 4.758800682973377,
+      "bias": 560.8182363421081,
+      "coverage": null
+    },
+    "official": {
+      "n": 1344,
+      "mae": 546.875,
+      "rmse": 707.1604066785764,
+      "wape": 1.6696714316060444,
+      "bias": -115.49255952380952,
+      "coverage": null
+    },
+    "skill_percent": -193.40287954821633
+  },
+  "groups": {
+    "weekday": {
+      "n": 960,
+      "mae": 1468.7365730751549,
+      "rmse": 1962.3838376109334,
+      "wape": 4.3707392579487845,
+      "bias": 383.817640815732,
+      "coverage": 91.77083333333333
+    },
+    "horizon 0\u20136h": {
+      "n": 336,
+      "mae": 1443.9182420852658,
+      "rmse": 1988.6014352446696,
+      "wape": 5.508882385162943,
+      "bias": 677.8445046248754,
+      "coverage": 92.55952380952381
+    },
+    "horizon 6\u201312h": {
+      "n": 336,
+      "mae": 1876.4813813434587,
+      "rmse": 2426.6618569084767,
+      "wape": 5.638426358591983,
+      "bias": 107.67410329355819,
+      "coverage": 81.25
+    },
+    "horizon 12\u201318h": {
+      "n": 336,
+      "mae": 1576.103474277051,
+      "rmse": 2064.9499733854914,
+      "wape": 4.231539070441029,
+      "bias": 919.9184635060387,
+      "coverage": 92.26190476190477
+    },
+    "horizon 18\u201324h": {
+      "n": 336,
+      "mae": 1338.1825398097935,
+      "rmse": 1764.2050973743912,
+      "wape": 3.9041087488711352,
+      "bias": 537.8358739439605,
+      "coverage": 93.45238095238095
+    },
+    "weekend": {
+      "n": 384,
+      "mae": 1783.508500138236,
+      "rmse": 2332.3438762646842,
+      "wape": 5.8232342768184715,
+      "bias": 1003.3197251580488,
+      "coverage": 85.15625
+    }
+  },
+  "weather_ablation": [
+    {
+      "start": "2026-11-11T00:00:00+00:00",
+      "model": "Weather ridge regression",
+      "plain_rmse": 1975.0489043982577,
+      "weather_rmse": 1786.0747712853804,
+      "improvement_percent": 9.56807361539498
+    },
+    {
+      "start": "2026-11-11T00:00:00+00:00",
+      "model": "Weather gradient boosting",
+      "plain_rmse": 2441.1267930150084,
+      "weather_rmse": 2195.5088376639233,
+      "improvement_percent": 10.061663165301017
+    },
+    {
+      "start": "2026-11-18T00:00:00+00:00",
+      "model": "Weather ridge regression",
+      "plain_rmse": 1594.1393901318781,
+      "weather_rmse": 1521.6688612084529,
+      "improvement_percent": 4.546059734301533
+    },
+    {
+      "start": "2026-11-18T00:00:00+00:00",
+      "model": "Weather gradient boosting",
+      "plain_rmse": 2136.660987195379,
+      "weather_rmse": 1979.0489389607922,
+      "improvement_percent": 7.376558526557442
+    }
+  ],
+  "daily_skill_interval": {
+    "days": 28,
+    "lower": -0.041920366903693135,
+    "upper": 28.668395650316118,
+    "method": "Paired daily block bootstrap, 1000 draws, seed 42; exploratory, not independent of model development."
+  },
+  "fingerprint": "34e2fa294756a496439f436ea47ab3d3220b336029873bd6adc9650e610891c3",
+  "limitations": [
+    "Model family selected on each preceding seven-day validation window; earlier test days may enter later training after publication.",
+    "Retrospective provider-published replay; unavailable historical revisions cannot be reconstructed. This is not strict locally recorded replay.",
+    "Archived weather availability assumes initialization +8h.",
+    "Multiple weeks from one season do not establish annual performance. Holidays and extreme regimes require sufficient observed examples.",
+    "Official NDF national boundary N benchmark uses matched target times and latest eligible publication at each daily origin; missing points are excluded from both paired scores.",
+    "Imbalance prices are settlement outcomes, not executable trading quotes; no profit claim is made."
+  ],
+  "sample_snapshot": "models/study-4557c855-0307-4e3f-9c45-dbc08b4612e3.samples.csv.gz"
+}

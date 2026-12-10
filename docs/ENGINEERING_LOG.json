@@ -188,5 +188,15 @@
     "fix": "Use a browser-backed external theme store with a stable server snapshot, persisted preference, and storage/theme events. Link source-ledger rows to their validated raw archive endpoint.",
     "verification": "Browser test switches to light theme, navigates to another view, verifies the retained theme, then restores dark mode. All five browser scenarios pass.",
     "date": "2026-11-25"
+  },
+  {
+    "id": "P030",
+    "category": "Research",
+    "title": "Expanded evaluation and operational evidence",
+    "status": "resolved",
+    "problem": "One test week and a weak baseline were insufficient evidence of forecasting value.",
+    "fix": "Added rolling studies, published NDF benchmark, renewable vintages, operational scoring, period investigation and exports. Added a regression for missing recent performance windows.",
+    "verification": "Four real test weeks, 1344 matched NDF periods, measured findings and frontend/backend/browser checks. The official benchmark outperforms the model.",
+    "date": "2026-12-09"
   }
 ]

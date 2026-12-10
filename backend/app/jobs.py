@@ -8,7 +8,7 @@ from sqlalchemy import select, text
 
 from app.db import Job, engine, now, record_to_dict, session_scope
 
-KINDS = {"sync", "backfill", "forecast", "weather_history", "report", "backup"}
+KINDS = {"sync", "backfill", "forecast", "weather_history", "report", "backup", "market_forecasts", "study"}
 
 
 def enqueue(kind: str, parameters: dict | None = None) -> dict:
@@ -113,6 +113,17 @@ def execute(job_id: str, kind: str, parameters: dict) -> dict:
         return result
     if kind == "weather_history":
         return weather_history(job_id, int(parameters.get("days", 120)), update)
+    if kind == "market_forecasts":
+        from app.market_forecasts import ingest_forecasts
+
+        days = int(parameters.get("days", 35))
+        if not 1 <= days <= 180:
+            raise ValueError("Forecast archive must cover 1 to 180 days")
+        return ingest_forecasts(job_id, now() - timedelta(days=days), now(), update)
+    if kind == "study":
+        from app.studies import run_study
+
+        return run_study(int(parameters.get("days", 28)), update)
     if kind == "forecast":
         return run_forecast(update)
     if kind == "report":

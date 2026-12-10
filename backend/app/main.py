@@ -115,7 +115,7 @@ def overview():
     reference = now()
     summaries = []
     for metric, meta in METRICS.items():
-        if metric == "transmission_demand":
+        if metric == "transmission_demand" or metric.endswith("_forecast") or metric == "official_demand":
             continue
         rows = latest_rows(metric, reference - timedelta(days=3), reference)
         item = {"metric": metric, **meta, "value": None, "time": None, "change": None, "status": "missing"}
@@ -306,16 +306,89 @@ def jobs():
 
 
 class JobRequest(BaseModel):
-    kind: Literal["sync", "backfill", "forecast", "weather_history", "report", "backup"]
+    kind: Literal[
+        "sync", "backfill", "forecast", "weather_history", "report", "backup", "market_forecasts", "study"
+    ]
     days: int = Field(120, ge=1, le=730)
     use_llm: bool = False
 
 
 @app.post("/api/v1/jobs", dependencies=[Depends(require_local_token)], status_code=202)
 def submit_job(body: JobRequest):
+    if body.kind == "study" and body.days not in (14, 28, 56):
+        raise HTTPException(422, "Study length must be 14, 28 or 56 days")
+    if body.kind == "market_forecasts" and body.days > 180:
+        raise HTTPException(422, "Forecast archive requests are limited to 180 days")
     if body.kind == "weather_history" and body.days > 180:
         raise HTTPException(422, "Weather archive requests are limited to 180 days per job")
     return enqueue(body.kind, {"days": body.days, "use_llm": body.use_llm})
+
+
+@app.get("/api/v1/studies/latest")
+def study_latest():
+    from app.studies import latest_study
+
+    return latest_study()
+
+
+@app.get("/api/v1/studies/export")
+def study_export(format: Literal["json", "csv"] = "json"):
+    from app.studies import latest_study
+
+    report = latest_study()
+    if not report.get("available"):
+        raise HTTPException(404, report["reason"])
+    if format == "json":
+        return Response(
+            json.dumps(report, indent=2, allow_nan=False),
+            media_type="application/json",
+            headers={"Content-Disposition": 'attachment; filename="etip-rolling-study.json"'},
+        )
+    stream = io.StringIO()
+    fields = ["time", "origin", "model", "actual", "predicted", "lower", "upper"]
+    writer = csv.DictWriter(stream, fieldnames=fields)
+    writer.writeheader()
+    writer.writerows(report["points"])
+    return Response(
+        stream.getvalue(),
+        media_type="text/csv",
+        headers={"Content-Disposition": 'attachment; filename="etip-rolling-predictions.csv"'},
+    )
+
+
+@app.get("/api/v1/studies/brief")
+def study_brief():
+    from app.studies import latest_study, research_brief
+
+    report = latest_study(include_points=False)
+    if not report.get("available"):
+        raise HTTPException(404, report["reason"])
+    return Response(
+        research_brief(report),
+        media_type="text/markdown",
+        headers={"Content-Disposition": 'attachment; filename="etip-research-brief.md"'},
+    )
+
+
+@app.get("/api/v1/performance")
+def performance(days: int = Query(30, ge=7, le=90)):
+    from app.studies import live_performance
+
+    return live_performance(days)
+
+
+@app.get("/api/v1/investigate")
+def investigate_period(target: str, origin: str):
+    from app.studies import investigate
+
+    return investigate(target, origin)
+
+
+@app.get("/api/v1/market-context")
+def market_context_endpoint(days: int = Query(28, ge=1, le=56)):
+    from app.studies import market_context
+
+    return market_context(days)
 
 
 @app.get("/api/v1/reports")

@@ -21,6 +21,8 @@ def main():
             "diagnostics",
             "restore",
             "preview_llm",
+            "study",
+            "market_forecasts",
         ],
     )
     parser.add_argument("--days", type=int, default=120)

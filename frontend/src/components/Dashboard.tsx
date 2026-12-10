@@ -59,12 +59,14 @@ import type {
   Weather,
 } from '@/lib/types';
 import { GenerationChart, MarketChart, PriceHeatmap, ScatterPlot, TestChart, WeatherChart } from './Charts';
+import ResearchWorkbench from './ResearchWorkbench';
 
 const NAV: { id: string; label: string; icon: LucideIcon; href: string; group?: string }[] = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard, href: '/' },
   { id: 'market', label: 'Market explorer', icon: Activity, href: '/market' },
   { id: 'forecasts', label: 'Forecast laboratory', icon: FlaskConical, href: '/forecasts' },
   { id: 'research', label: 'Research & signals', icon: Wind, href: '/research' },
+  { id: 'evidence', label: 'Research evidence', icon: BookOpen, href: '/evidence' },
   { id: 'reports', label: 'Intelligence briefs', icon: FileText, href: '/reports' },
   { id: 'operations', label: 'Data & operations', icon: Database, href: '/operations', group: 'WORKSPACE' },
   { id: 'settings', label: 'Sources & settings', icon: Settings2, href: '/settings' },
@@ -74,6 +76,7 @@ const DESCRIPTIONS: Record<string, string> = {
   market: 'Explore published fundamentals, settlement prices and source vintages.',
   forecasts: 'Forecasts you can inspect. Performance you can reproduce.',
   research: 'Investigate relationships, unusual periods and the limits of the evidence.',
+  evidence: 'Compare against published forecasts. Inspect revisions. Measure performance over time.',
   reports: 'Market context, grounded in the observations behind it.',
   operations: 'Trace every update. Inspect every gap. Keep the system accountable.',
   settings: 'Your data connections, local automation and research environment.',
@@ -404,26 +407,30 @@ function Workspace({ section }: { section: string }) {
               <i />
               REAL SOURCE DATA
             </span>
-            <div className="range-controls" aria-label="Date range">
-              {[2, 7, 14, 30, 90].map((n) => (
-                <button
-                  key={n}
-                  className={days === n ? 'selected' : ''}
-                  onClick={() => setDays(n)}
-                  aria-pressed={days === n}
+            {section !== 'evidence' && (
+              <>
+                <div className="range-controls" aria-label="Date range">
+                  {[2, 7, 14, 30, 90].map((n) => (
+                    <button
+                      key={n}
+                      className={days === n ? 'selected' : ''}
+                      onClick={() => setDays(n)}
+                      aria-pressed={days === n}
+                    >
+                      {n === 2 ? '48H' : `${n}D`}
+                    </button>
+                  ))}
+                </div>
+                <a
+                  className="icon-button export-button"
+                  title="Export selected series as CSV"
+                  aria-label="Export data as CSV"
+                  href={`/api/v1/export?metric=${metric}&days=${days}`}
                 >
-                  {n === 2 ? '48H' : `${n}D`}
-                </button>
-              ))}
-            </div>
-            <a
-              className="icon-button export-button"
-              title="Export selected series as CSV"
-              aria-label="Export data as CSV"
-              href={`/api/v1/export?metric=${metric}&days=${days}`}
-            >
-              <Download size={16} />
-            </a>
+                  <Download size={16} />
+                </a>
+              </>
+            )}
           </div>
           {overview.isError && (
             <div className="alert error" role="alert">
@@ -567,6 +574,7 @@ function Workspace({ section }: { section: string }) {
             />
           )}
           {section === 'research' && <ResearchPage data={research.data} days={days} />}
+          {section === 'evidence' && <ResearchWorkbench />}
           {section === 'reports' && <ReportsPage reports={reports} settings={settings} submit={submit} />}
           {section === 'operations' && (
             <OperationsPage quality={quality.data} jobs={jobs || []} issues={issues || []} submit={submit} />

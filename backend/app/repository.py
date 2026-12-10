@@ -8,6 +8,41 @@ from sqlalchemy import func, select
 from app.db import Observation, iso, session_scope, utc
 
 METRICS = {
+    "official_demand": {
+        "label": "Published national demand forecast",
+        "unit": "MW",
+        "source": "Elexon",
+        "cadence_minutes": 30,
+        "definition": "NDF national boundary N, publication-filtered benchmark for INDO.",
+    },
+    "wind_forecast": {
+        "label": "Transmission wind forecast",
+        "unit": "MW",
+        "source": "Elexon",
+        "cadence_minutes": 60,
+        "definition": "WINDFOR hourly transmission-metered wind; not national wind/solar total.",
+    },
+    "solar_forecast": {
+        "label": "Day-ahead solar forecast",
+        "unit": "MW",
+        "source": "Elexon",
+        "cadence_minutes": 30,
+        "definition": "DGWS solar day-ahead forecast; distinct scope from WINDFOR.",
+    },
+    "offshore_forecast": {
+        "label": "Day-ahead offshore forecast",
+        "unit": "MW",
+        "source": "Elexon",
+        "cadence_minutes": 30,
+        "definition": "DGWS offshore wind day-ahead forecast.",
+    },
+    "onshore_forecast": {
+        "label": "Day-ahead onshore forecast",
+        "unit": "MW",
+        "source": "Elexon",
+        "cadence_minutes": 30,
+        "definition": "DGWS onshore wind day-ahead forecast.",
+    },
     "demand": {
         "label": "National demand",
         "unit": "MW",
